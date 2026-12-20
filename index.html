@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Magic 🎄</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    color: white;
+    font-family: Georgia, serif;
+    background: radial-gradient(
+        ellipse at center,
+        #193d58,
+        #0b2038 55%,
+        #050d1d
+    );
+}
+
+/* NỀN LẤP LÁNH */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+        white 1px,
+        transparent 1.5px
+    );
+    background-size: 83px 83px;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 0.8; }
+}
+
+/* TUYẾT RƠI */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    z-index: 5;
+    pointer-events: none;
+    text-shadow: 0 0 8px white;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translate(
+            var(--drift),
+            110vh
+        ) rotate(360deg);
+    }
+}
+
+/* KHUNG CHÍNH */
+.wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.panel {
+    width: min(100%, 460px);
+    text-align: center;
+    padding: 30px 24px;
+    border: 1px solid #ffffff35;
+    border-radius: 25px;
+    background: #ffffff12;
+    box-shadow: 0 0 50px #7ddaff30;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 35px;
+    color: #ffe8a6;
+    text-shadow: 0 0 15px gold;
+}
+
+.subtitle {
+    color: #d6e9fa;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    max-width: 300px;
+    padding: 13px;
+    border-radius: 12px;
+    border: 1px solid #ffffff55;
+    background: #081b30;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 15px;
+    color-scheme: dark;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #263047;
+    background: linear-gradient(
+        120deg,
+        #fff0ad,
+        #ffc66e,
+        #fff0ad
+    );
+    box-shadow: 0 0 20px #ffd87970;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#error {
+    color: #ffc2cf;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* CÂY THÔNG */
+#scene {
+    display: none;
+}
+
+.tree-area {
+    height: 330px;
+    position: relative;
+    margin: 5px auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.tree {
+    position: relative;
+    width: 240px;
+    height: 290px;
+    filter: drop-shadow(0 0 18px #3dff9a55);
+}
+
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left-style: solid;
+    border-right-style: solid;
+    border-bottom-style: solid;
+    border-bottom-color: #0d9b61;
+}
+
+.l1 {
+    top: 45px;
+    border-left-width: 65px;
+    border-right-width: 65px;
+    border-bottom-width: 100px;
+}
+
+.l2 {
+    top: 105px;
+    border-left-width: 90px;
+    border-right-width: 90px;
+    border-bottom-width: 125px;
+    border-bottom-color: #087e50;
+}
+
+.l3 {
+    top: 175px;
+    border-left-width: 115px;
+    border-right-width: 115px;
+    border-bottom-width: 120px;
+    border-bottom-color: #06643f;
+}
+
+/* THÂN CÂY */
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 48px;
+    background: linear-gradient(
+        90deg,
+        #63351e,
+        #a96838,
+        #63351e
+    );
+}
+
+/* NGÔI SAO */
+.star {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 48px;
+    color: #fff1a6;
+    text-shadow:
+        0 0 8px white,
+        0 0 22px gold,
+        0 0 40px orange;
+    animation: starGlow 1.4s infinite alternate;
+}
+
+@keyframes starGlow {
+    to {
+        transform: translateX(-50%) scale(1.2);
+        filter: brightness(1.5);
+    }
+}
+
+/* ĐÈN TRANG TRÍ */
+.bulb {
+    position: absolute;
+    z-index: 4;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 10px 3px var(--c);
+    animation: blink 0.8s infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        opacity: 0.3;
+        transform: scale(0.6);
+    }
+}
+
+/* HỘP QUÀ */
+.gift {
+    position: absolute;
+    bottom: 5px;
+    font-size: 34px;
+    animation: bob 2s infinite;
+}
+
+.g1 { left: 8%; }
+.g2 { right: 8%; }
+
+@keyframes bob {
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+
+/* LỜI CHÚC */
+.message {
+    font-size: 19px;
+    color: #ffe9b7;
+    margin: 13px 0;
+    text-shadow: 0 0 12px #ffcf78;
+}
+
+.wish {
+    max-width: 340px;
+    margin: 10px auto 15px;
+    color: #f1e9ff;
+    font-size: 15px;
+    line-height: 1.7;
+    text-shadow: 0 0 10px #c6a8ff55;
+}
+
+.date-line {
+    font-size: 13px;
+    color: #c8e4f5;
+    margin-bottom: 15px;
+}
+
+/* LẤP LÁNH XUNG QUANH */
+.sparkle {
+    position: absolute;
+    color: #fff5b5;
+    animation: spark 2s infinite;
+}
+
+@keyframes spark {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+.footer {
+    font-size: 11px;
+    color: #a9c4d7;
+    margin-top: 16px;
+}
+
+@media(max-width: 480px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .panel {
+        padding: 20px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <main class="panel">
+
+        <!-- MÀN HÌNH NHẬP NGÀY SINH -->
+        <section id="intro">
+
+            <h1>✨ Christmas Magic 🎄</h1>
+
+            <p class="subtitle">
+                Một mùa Giáng sinh lung linh đang chờ bạn...
+            </p>
+
+            <label for="birthday">
+                Nhập ngày sinh của bạn
+            </label>
+
+            <input
+                type="date"
+                id="birthday"
+            >
+
+            <br>
+
+            <button id="create">
+                Thắp sáng cây thông ✨
+            </button>
+
+            <div id="error"></div>
+
+            <div class="footer">
+                A little Christmas wonder ❄
+            </div>
+
+        </section>
+
+
+        <!-- MÀN HÌNH CÂY THÔNG -->
+        <section id="scene">
+
+            <h1>🎄 Merry Christmas 🎄</h1>
+
+            <p class="subtitle">
+                Điều ước nhỏ, phép màu lớn
+            </p>
+
+            <div class="tree-area" id="treeArea">
+
+                <span class="gift g1">🎁</span>
+                <span class="gift g2">🎁</span>
+
+                <div class="tree">
+
+                    <div class="star">★</div>
+
+                    <div class="layer l1"></div>
+                    <div class="layer l2"></div>
+                    <div class="layer l3"></div>
+
+                    <div class="trunk"></div>
+
+                </div>
+
+            </div>
+
+            <div class="message" id="message"></div>
+
+            <div class="wish" id="wish"></div>
+
+            <div class="date-line" id="dateLine"></div>
+
+            <button id="again">
+                ↻ Nhập ngày sinh khác
+            </button>
+
+            <div class="footer">
+                May your Christmas sparkle with joy ✨
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// MÀU ĐÈN CÂY THÔNG
+const colors = [
+    '#ff496c',
+    '#ffe66d',
+    '#65eaff',
+    '#ff9df2',
+    '#ffffff',
+    '#8cff9b'
+];
+
+// KÝ TỰ TUYẾT
+const snowChars = [
+    '❄', '❅', '❆', '✧', '·'
+];
+
+// TẠO TUYẾT RƠI LIÊN TỤC
+function makeSnow(count = 85) {
+
+    for (let i = 0; i < count; i++) {
+
+        const snow = document.createElement('span');
+
+        snow.className = 'snow';
+
+        snow.textContent =
+            snowChars[
+                Math.floor(Math.random() * snowChars.length)
+            ];
+
+        snow.style.left = Math.random() * 100 + 'vw';
+
+        snow.style.fontSize =
+            (8 + Math.random() * 17) + 'px';
+
+        snow.style.opacity =
+            0.35 + Math.random() * 0.65;
+
+        snow.style.animationDuration =
+            (6 + Math.random() * 12) + 's';
+
+        snow.style.animationDelay =
+            (-Math.random() * 18) + 's';
+
+        snow.style.setProperty(
+            '--drift',
+            (-65 + Math.random() * 130) + 'px'
+        );
+
+        document.body.appendChild(snow);
+    }
+}
+
+
+// TẠO ĐÈN VÀ HIỆU ỨNG LẤP LÁNH
+function decorateTree() {
+
+    const tree = document.querySelector('.tree');
+
+    tree.querySelectorAll('.bulb').forEach(
+        bulb => bulb.remove()
+    );
+
+    const positions = [
+        [112,67],
+        [82,100],
+        [145,110],
+        [62,145],
+        [105,151],
+        [160,155],
+        [42,194],
+        [88,202],
+        [135,205],
+        [180,195],
+        [72,242],
+        [120,250],
+        [165,240]
+    ];
+
+    positions.forEach(([x,y], i) => {
+
+        const bulb = document.createElement('i');
+
+        bulb.className = 'bulb';
+
+        bulb.style.left = x + 'px';
+        bulb.style.top = y + 'px';
+
+        bulb.style.setProperty(
+            '--c',
+            colors[i % colors.length]
+        );
+
+        bulb.style.animationDelay =
+            Math.random() * 1.5 + 's';
+
+        tree.appendChild(bulb);
+
+    });
+
+    // SAO LẤP LÁNH XUNG QUANH CÂY
+    const area = document.getElementById('treeArea');
+
+    area.querySelectorAll('.sparkle').forEach(
+        item => item.remove()
+    );
+
+    for (let i = 0; i < 17; i++) {
+
+        const sparkle = document.createElement('span');
+
+        sparkle.className = 'sparkle';
+
+        sparkle.textContent = '✦';
+
+        sparkle.style.left =
+            (5 + Math.random() * 90) + '%';
+
+        sparkle.style.top =
+            (5 + Math.random() * 75) + '%';
+
+        sparkle.style.animationDelay =
+            Math.random() * 2 + 's';
+
+        sparkle.style.fontSize =
+            (9 + Math.random() * 13) + 'px';
+
+        area.appendChild(sparkle);
+
+    }
+
+}
+
+
+// NHẤN NÚT TẠO CÂY THÔNG
+document.getElementById('create')
+.addEventListener('click', function() {
+
+    const value =
+        document.getElementById('birthday').value;
+
+    const error =
+        document.getElementById('error');
+
+    if (!value) {
+
+        error.textContent =
+            'Bạn hãy chọn ngày sinh trước nhé!';
+
+        return;
+
+    }
+
+    const date = new Date(value + 'T00:00:00');
+
+    if (
+        Number.isNaN(date.getTime()) ||
+        date > new Date()
+    ) {
+
+        error.textContent =
+            'Ngày sinh chưa hợp lệ, bạn kiểm tra lại nhé.';
+
+        return;
+
+    }
+
+    const formatted =
+        new Intl.DateTimeFormat('vi-VN', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        }).format(date);
+
+
+    // LỜI CHÚC HIỂN THỊ
+    document.getElementById('message').textContent =
+        '🎄 Gửi đến bạn những lời chúc Giáng sinh ấm áp 🎄';
+
+    document.getElementById('wish').textContent =
+        'Chúc bạn luôn vui vẻ, bình an và gặp thật nhiều may mắn. ' +
+        'Mong mọi điều ước đẹp đẽ sẽ dần trở thành hiện thực, ' +
+        'mỗi ngày đều có người yêu thương bên cạnh và trái tim ' +
+        'luôn ngập tràn hạnh phúc. Chúc bạn có một mùa Noel ' +
+        'thật lung linh và đáng nhớ! ✨❤️';
+
+    document.getElementById('dateLine').textContent =
+        'Ngày sinh đặc biệt của bạn: ' + formatted;
+
+
+    // CHUYỂN MÀN HÌNH
+    document.getElementById('intro').style.display = 'none';
+
+    document.getElementById('scene').style.display = 'block';
+
+
+    // TRANG TRÍ CÂY THÔNG
+    decorateTree();
+
+});
+
+
+// QUAY LẠI NHẬP NGÀY SINH
+document.getElementById('again')
+.addEventListener('click', function() {
+
+    document.getElementById('scene').style.display = 'none';
+
+    document.getElementById('intro').style.display = 'block';
+
+    document.getElementById('error').textContent = '';
+
+});
+
+
+// KHỞI ĐỘNG TUYẾT
+makeSnow();
+
+</script>
+
+</body>
+</html>
