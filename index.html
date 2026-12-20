@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Magic 🎄</title>
+<title>Christmas Gift ❤️</title>
 
 <style>
 *{box-sizing:border-box}
@@ -13,7 +13,6 @@ body{
     margin:0;
     min-height:100vh;
     overflow-x:hidden;
-    overflow-y:auto;
     color:white;
     font-family:Georgia,serif;
     background:radial-gradient(ellipse at center,#193d58,#0b2038 55%,#050d1d);
@@ -25,7 +24,7 @@ body:before{
     inset:0;
     pointer-events:none;
     background-image:radial-gradient(white 1px,transparent 1.5px);
-    background-size:83px 83px;
+    background-size:75px 75px;
     animation:twinkle 3s infinite alternate;
 }
 
@@ -34,38 +33,36 @@ body:before{
     to{opacity:.8}
 }
 
-/* TUYẾT RƠI */
+/* TUYẾT */
 .snow{
     position:fixed;
     top:-20px;
     color:white;
-    z-index:5;
+    z-index:20;
     pointer-events:none;
     text-shadow:0 0 8px white;
     animation:fall linear infinite;
 }
 
 @keyframes fall{
-    to{
-        transform:translate(var(--drift),110vh) rotate(360deg);
-    }
+    to{transform:translate(var(--drift),110vh) rotate(360deg)}
 }
 
-/* KHUNG CHÍNH */
+/* GIAO DIỆN */
 .wrap{
     min-height:100vh;
     display:flex;
-    align-items:center;
     justify-content:center;
-    padding:20px;
+    align-items:center;
+    padding:20px 12px;
     position:relative;
     z-index:2;
 }
 
 .panel{
-    width:min(100%,480px);
+    width:min(100%,520px);
     text-align:center;
-    padding:28px 22px;
+    padding:25px 16px;
     border:1px solid #ffffff35;
     border-radius:25px;
     background:#ffffff12;
@@ -74,9 +71,9 @@ body:before{
 }
 
 h1{
-    font-size:clamp(27px,7vw,35px);
     color:#ffe8a6;
-    text-shadow:0 0 15px gold;
+    font-size:clamp(26px,7vw,38px);
+    text-shadow:0 0 15px gold,0 0 30px orange;
 }
 
 .subtitle{
@@ -84,22 +81,26 @@ h1{
     margin-bottom:25px;
 }
 
-label{
-    display:block;
-    margin-bottom:10px;
+/* MÀN HÌNH MẬT KHẨU */
+#scene{display:none}
+
+.pass-box{
+    max-width:310px;
+    margin:25px auto;
 }
 
-input{
+.pass-input{
     width:100%;
-    max-width:300px;
-    padding:13px;
-    border-radius:12px;
-    border:1px solid #ffffff55;
+    padding:16px;
+    text-align:center;
+    letter-spacing:12px;
+    font-size:25px;
+    font-weight:bold;
+    color:#ffe9a6;
+    border:1px solid #ffd879;
+    border-radius:14px;
     background:#081b30;
-    color:white;
-    font-size:16px;
-    margin-bottom:15px;
-    color-scheme:dark;
+    outline:none;
 }
 
 button{
@@ -111,7 +112,7 @@ button{
     color:#263047;
     background:linear-gradient(120deg,#fff0ad,#ffc66e,#fff0ad);
     box-shadow:0 0 20px #ffd87970;
-    transition:.2s;
+    transition:.25s;
 }
 
 button:hover{
@@ -119,32 +120,29 @@ button:hover{
 }
 
 #error{
-    color:#ffc2cf;
-    margin-top:10px;
+    color:#ff9eaf;
+    min-height:22px;
+    margin-top:12px;
     font-size:13px;
-    min-height:16px;
 }
 
-#scene{
-    display:none;
-}
-
-/* CÂY THÔNG */
+/* KHU VỰC CÂY THÔNG */
 .tree-area{
-    height:350px;
+    width:100%;
+    height:440px;
     position:relative;
-    margin:0 auto;
     display:flex;
     justify-content:center;
     align-items:flex-end;
+    margin:0 auto;
 }
 
 .tree{
+    width:350px;
+    max-width:90%;
+    height:420px;
     position:relative;
-    width:270px;
-    height:310px;
-    margin:auto;
-    filter:drop-shadow(0 8px 15px #0008);
+    filter:drop-shadow(0 0 20px #20ff9160);
 }
 
 .tree svg{
@@ -153,7 +151,6 @@ button:hover{
     overflow:visible;
 }
 
-/* LÁ CÂY */
 .pine{
     fill:url(#pineGradient);
     stroke:#064b2d;
@@ -163,167 +160,185 @@ button:hover{
 
 .needles{
     fill:none;
-    stroke:#45bd70;
+    stroke:#55ed8b;
     stroke-width:2;
     stroke-linecap:round;
-    opacity:.85;
 }
 
 .needles-dark{
     fill:none;
-    stroke:#06482c;
+    stroke:#063c27;
     stroke-width:2;
     stroke-linecap:round;
 }
 
-/* TUYẾT TRÊN CÀNH */
 .tree-snow{
     fill:none;
     stroke:#f4ffff;
-    stroke-width:4;
+    stroke-width:5;
     stroke-linecap:round;
-    filter:drop-shadow(0 0 3px white);
+    filter:drop-shadow(0 0 4px white);
 }
 
-/* DÂY ĐÈN */
 .light-wire{
     fill:none;
-    stroke:#d6bd75;
-    stroke-width:1.5;
-    opacity:.9;
+    stroke:#ffe69b;
+    stroke-width:2;
 }
 
-/* QUẢ CHÂU */
-.ornament{
-    stroke:#ffffffaa;
-    stroke-width:1;
-    filter:drop-shadow(0 0 5px currentColor);
-}
-
-/* THÂN CÂY */
 .trunk{
     fill:url(#woodGradient);
 }
 
-/* NGÔI SAO */
+/* SAO */
 .star{
     position:absolute;
-    z-index:10;
-    top:-15px;
+    top:-23px;
     left:50%;
     transform:translateX(-50%);
-    font-size:43px;
-    color:#fff1a6;
-    text-shadow:0 0 8px white,0 0 22px gold,0 0 40px orange;
-    animation:starGlow 1.4s infinite alternate;
+    z-index:10;
+    font-size:55px;
+    color:#fff4a6;
+    text-shadow:0 0 10px white,0 0 25px gold,0 0 50px orange;
+    animation:starGlow 1s infinite alternate;
 }
 
 @keyframes starGlow{
     to{
-        transform:translateX(-50%) scale(1.2) rotate(10deg);
-        filter:brightness(1.5);
+        transform:translateX(-50%) scale(1.25) rotate(15deg);
+        filter:brightness(1.6);
     }
 }
 
-/* ĐÈN NHẤP NHÁY */
+/* ĐÈN NHIỀU MÀU */
 .bulb{
     position:absolute;
     z-index:11;
-    width:9px;
-    height:9px;
+    width:12px;
+    height:12px;
     border-radius:50%;
     background:var(--c);
-    box-shadow:0 0 10px 3px var(--c);
-    animation:blink .8s infinite alternate;
+    box-shadow:0 0 13px 4px var(--c);
+    animation:blink .65s infinite alternate;
 }
 
 @keyframes blink{
     to{
-        opacity:.3;
-        transform:scale(.6);
+        opacity:.25;
+        transform:scale(.55);
     }
 }
 
 /* HỘP QUÀ */
 .gift{
     position:absolute;
-    bottom:5px;
-    font-size:34px;
-    animation:bob 2s infinite;
-    z-index:2;
+    bottom:12px;
+    font-size:60px;
+    cursor:pointer;
+    z-index:12;
+    filter:drop-shadow(0 0 12px #ffd76a);
+    animation:giftGlow 1.5s infinite alternate;
+    transition:.3s;
 }
 
-.g1{left:5%}
-.g2{right:5%;animation-delay:.7s}
+.gift:hover{
+    transform:scale(1.25) rotate(-10deg);
+}
 
-@keyframes bob{
-    50%{
-        transform:translateY(-8px) rotate(5deg);
+.g1{left:2%}
+.g2{right:2%;animation-delay:.7s}
+
+@keyframes giftGlow{
+    to{
+        filter:drop-shadow(0 0 22px #ffdc68);
     }
 }
 
-/* LỜI CHÚC */
-.message{
-    font-size:19px;
+.gift-hint{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    font-size:12px;
     color:#ffe9b7;
-    margin:13px 0;
-    text-shadow:0 0 12px #ffcf78;
-}
-
-.wish{
-    max-width:360px;
-    margin:10px auto 15px;
-    color:#f1e9ff;
-    font-size:15px;
-    line-height:1.7;
-    text-shadow:0 0 10px #c6a8ff55;
-}
-
-.date-line{
-    font-size:13px;
-    color:#c8e4f5;
-    margin-bottom:15px;
+    pointer-events:none;
 }
 
 /* LẤP LÁNH */
 .sparkle{
     position:absolute;
     color:#fff5b5;
-    z-index:4;
-    animation:spark 2s infinite;
+    z-index:5;
     pointer-events:none;
+    animation:spark 1.5s infinite;
 }
 
 @keyframes spark{
-    0%,100%{
-        opacity:.2;
-        transform:scale(.5);
-    }
-    50%{
-        opacity:1;
-        transform:scale(1.4);
-    }
+    0%,100%{opacity:.2;transform:scale(.5)}
+    50%{opacity:1;transform:scale(1.5)}
 }
 
-.footer{
-    font-size:11px;
-    color:#a9c4d7;
-    margin-top:16px;
+/* HỘP LỜI CHÚC */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:50;
+    background:#020914d9;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.modal-content{
+    width:min(100%,390px);
+    padding:30px 23px;
+    text-align:center;
+    border-radius:23px;
+    border:1px solid #ffe6a3;
+    background:linear-gradient(145deg,#163c52,#101b36);
+    box-shadow:0 0 35px #ffd66b65;
+    animation:pop .4s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.modal-icon{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+.modal-content h2{
+    color:#ffe6a3;
+    text-shadow:0 0 15px gold;
+}
+
+.modal-content p{
+    color:#f7eddf;
+    font-size:16px;
+    line-height:1.8;
+    white-space:pre-line;
+}
+
+.close{
+    margin-top:15px;
 }
 
 @media(max-width:480px){
-    .panel{padding:20px 13px}
+    .panel{padding:22px 10px}
     .tree-area{
-        transform:scale(.92);
-        transform-origin:top center;
-        margin-bottom:-20px;
+        height:370px;
     }
-    .wish{font-size:14px}
-}
-
-@media(max-height:700px){
-    .wrap{align-items:flex-start}
-    .panel{margin:10px auto}
+    .tree{
+        width:310px;
+        height:365px;
+    }
+    .gift{font-size:43px}
+    .g1{left:0}
+    .g2{right:0}
+    .star{font-size:45px}
 }
 </style>
 </head>
@@ -333,28 +348,37 @@ button:hover{
 <div class="wrap">
 <main class="panel">
 
-<!-- MÀN HÌNH NHẬP NGÀY SINH -->
+<!-- MÀN HÌNH NHẬP PASS -->
 <section id="intro">
 
-<h1>✨ Christmas Magic 🎄</h1>
+<h1>🎄 Christmas Secret ❤️</h1>
 
 <p class="subtitle">
-Một mùa Giáng sinh lung linh đang chờ bạn...
+Một món quà bí mật đang chờ bạn mở...
 </p>
 
-<label for="birthday">Nhập ngày sinh của bạn</label>
+<div class="pass-box">
 
-<input type="date" id="birthday">
-<br>
+<p>🔐 Nhập mật khẩu 6 số</p>
 
-<button id="create">
-Thắp sáng cây thông ✨
+<input
+    type="password"
+    id="password"
+    class="pass-input"
+    maxlength="6"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder="••••••"
+>
+
+<br><br>
+
+<button id="unlock">
+Mở món quà ❤️
 </button>
 
 <div id="error"></div>
 
-<div class="footer">
-A little Christmas wonder ❄
 </div>
 
 </section>
@@ -363,31 +387,33 @@ A little Christmas wonder ❄
 <!-- MÀN HÌNH CÂY THÔNG -->
 <section id="scene">
 
-<h1>🎄 Merry Christmas 🎄</h1>
+<h1>🎄 Merry Christmas ❤️</h1>
 
 <p class="subtitle">
-Điều ước nhỏ, phép màu lớn
+Một mùa Noel đặc biệt dành riêng cho em
 </p>
 
 <div class="tree-area" id="treeArea">
 
-<span class="gift g1">🎁</span>
-<span class="gift g2">🎁</span>
+<div class="gift g1" id="gift1" title="Mở hộp quà 1">
+🎁
+</div>
+
+<div class="gift g2" id="gift2" title="Mở hộp quà 2">
+🎁
+</div>
 
 <div class="tree">
 
 <div class="star">★</div>
 
-<!-- CÂY THÔNG SVG -->
-<svg viewBox="0 0 260 300"
-role="img"
-aria-label="Cây thông Noel">
+<svg viewBox="0 0 300 370">
 
 <defs>
 
 <linearGradient id="pineGradient"
 x1="0" y1="0" x2="1" y2="1">
-<stop offset="0%" stop-color="#31a965"/>
+<stop offset="0%" stop-color="#38d878"/>
 <stop offset="45%" stop-color="#087b43"/>
 <stop offset="100%" stop-color="#023b25"/>
 </linearGradient>
@@ -412,142 +438,121 @@ x1="0" y1="0" x2="1" y2="1">
 
 <!-- THÂN CÂY -->
 <path class="trunk"
-d="M113 226 L147 226 L153 292 L107 292 Z"/>
+d="M132 280 L168 280 L175 367 L125 367 Z"/>
 
-<!-- TÁN CÂY LỚN -->
+<!-- TÁN CÂY -->
 <path class="pine"
-d="M130 19
-C119 42 109 54 91 70
-C102 68 109 67 115 65
-C101 83 85 96 65 111
-C84 107 96 105 106 101
-C88 126 68 139 43 153
-C67 151 82 148 99 143
-C78 169 55 182 25 198
-C57 195 80 192 103 184
-C93 203 79 217 67 226
-L193 226
-C181 217 167 203 157 184
-C180 192 203 195 235 198
-C205 182 182 169 161 143
-C178 148 193 151 217 153
-C192 139 172 126 154 101
-C164 105 176 107 195 111
-C175 96 159 83 145 65
-C151 67 158 68 169 70
-C151 54 141 42 130 19 Z"/>
+d="
+M150 12
+C135 40 120 60 100 79
+C115 76 125 74 132 70
+C112 96 92 112 65 130
+C88 126 105 123 118 116
+C92 148 70 164 37 182
+C68 179 89 175 109 166
+C82 199 53 216 20 237
+C59 233 91 226 119 215
+C108 242 90 260 76 280
+L224 280
+C210 260 192 242 181 215
+C209 226 241 233 280 237
+C247 216 218 199 191 166
+C211 175 232 179 263 182
+C230 164 208 148 182 116
+C195 123 212 126 235 130
+C208 112 188 96 168 70
+C175 74 185 76 200 79
+C180 60 165 40 150 12 Z"/>
 
-<!-- CÀNH TRÊN -->
+<!-- CÀNH -->
 <path class="pine"
-d="M130 67
-C112 89 94 105 72 122
-C94 119 111 115 130 106
-C149 115 166 119 188 122
-C166 105 148 89 130 67 Z"/>
+d="M150 65
+C120 100 100 125 73 148
+C105 143 128 135 150 122
+C172 135 195 143 227 148
+C200 125 180 100 150 65 Z"/>
 
-<!-- CÀNH GIỮA -->
 <path class="pine"
-d="M130 105
-C105 133 83 148 53 166
-C83 162 107 157 130 146
-C153 157 177 162 207 166
-C177 148 155 133 130 105 Z"/>
+d="M150 120
+C115 157 91 179 50 203
+C91 199 122 187 150 176
+C178 187 209 199 250 203
+C209 179 185 157 150 120 Z"/>
 
-<!-- CÀNH DƯỚI -->
 <path class="pine"
-d="M130 148
-C99 177 77 192 38 209
-C78 206 106 199 130 187
-C154 199 182 206 222 209
-C183 192 161 177 130 148 Z"/>
+d="M150 175
+C112 215 82 237 35 260
+C83 255 120 244 150 231
+C180 244 217 255 265 260
+C218 237 188 215 150 175 Z"/>
 
-<!-- LÁ KIM XANH -->
+<!-- LÁ KIM -->
 <g class="needles">
-<path d="M130 28 L113 52 M130 28 L148 53"/>
-<path d="M110 78 L86 94 M110 78 L128 97"/>
-<path d="M150 78 L172 94 M150 78 L132 97"/>
-<path d="M95 122 L67 140 M95 122 L119 143"/>
-<path d="M165 122 L193 140 M165 122 L141 143"/>
-<path d="M75 169 L42 190 M75 169 L110 185"/>
-<path d="M185 169 L218 190 M185 169 L150 185"/>
-<path d="M100 204 L75 219 M100 204 L125 218"/>
-<path d="M160 204 L185 219 M160 204 L135 218"/>
+<path d="M150 30 L125 58 M150 30 L175 58"/>
+<path d="M125 85 L92 111 M125 85 L145 112"/>
+<path d="M175 85 L208 111 M175 85 L155 112"/>
+<path d="M105 145 L70 173 M105 145 L138 166"/>
+<path d="M195 145 L230 173 M195 145 L162 166"/>
+<path d="M75 208 L40 236 M75 208 L130 228"/>
+<path d="M225 208 L260 236 M225 208 L170 228"/>
+<path d="M110 260 L82 278 M110 260 L145 280"/>
+<path d="M190 260 L218 278 M190 260 L155 280"/>
 </g>
 
-<!-- LÁ TỐI -->
 <g class="needles-dark">
-<path d="M130 38 L119 61 M130 38 L141 61"/>
-<path d="M100 91 L83 107 M160 91 L177 107"/>
-<path d="M79 139 L57 156 M181 139 L203 156"/>
-<path d="M65 185 L43 199 M195 185 L217 199"/>
+<path d="M150 40 L135 66 M150 40 L165 66"/>
+<path d="M105 105 L83 128 M195 105 L217 128"/>
+<path d="M80 165 L54 189 M220 165 L246 189"/>
+<path d="M55 225 L31 247 M245 225 L269 247"/>
 </g>
 
-<!-- TUYẾT ĐỌNG TRÊN CÀNH -->
+<!-- TUYẾT ĐỌNG -->
 <g class="tree-snow">
-<path d="M117 51 Q130 45 143 53"/>
-<path d="M82 105 Q96 99 110 105"/>
-<path d="M150 105 Q166 99 180 106"/>
-<path d="M57 151 Q78 145 98 151"/>
-<path d="M162 151 Q182 145 203 151"/>
-<path d="M39 196 Q68 190 94 194"/>
-<path d="M166 194 Q193 190 221 196"/>
+<path d="M137 57 Q150 48 163 57"/>
+<path d="M85 125 Q105 116 125 125"/>
+<path d="M175 125 Q195 116 215 125"/>
+<path d="M53 180 Q80 169 107 180"/>
+<path d="M193 180 Q220 169 247 180"/>
+<path d="M35 236 Q70 224 105 235"/>
+<path d="M195 235 Q230 224 265 236"/>
 </g>
 
-<!-- DÂY ĐÈN QUẤN CÂY -->
+<!-- DÂY ĐÈN -->
 <path class="light-wire"
-d="M112 78
-Q165 91 105 117
-Q55 143 150 158
-Q225 177 90 198
-Q45 214 145 225"/>
+d="
+M125 78
+Q205 95 120 130
+Q45 160 190 185
+Q285 210 90 245
+Q30 265 175 285"/>
 
 <!-- QUẢ CHÂU -->
 <g>
-<circle class="ornament"
-cx="110" cy="95" r="6"
+<circle class="ornament" cx="125" cy="105" r="8"
 fill="url(#redBall)"/>
-
-<circle class="ornament"
-cx="158" cy="120" r="7"
+<circle class="ornament" cx="185" cy="135" r="8"
 fill="url(#goldBall)"/>
-
-<circle class="ornament"
-cx="75" cy="151" r="7"
+<circle class="ornament" cx="78" cy="165" r="9"
 fill="url(#redBall)"/>
-
-<circle class="ornament"
-cx="180" cy="163" r="7"
+<circle class="ornament" cx="220" cy="190" r="9"
 fill="url(#goldBall)"/>
-
-<circle class="ornament"
-cx="110" cy="187" r="7"
+<circle class="ornament" cx="120" cy="205" r="9"
 fill="url(#goldBall)"/>
-
-<circle class="ornament"
-cx="195" cy="201" r="7"
+<circle class="ornament" cx="190" cy="245" r="9"
 fill="url(#redBall)"/>
-
-<circle class="ornament"
-cx="65" cy="205" r="6"
+<circle class="ornament" cx="65" cy="245" r="8"
 fill="url(#goldBall)"/>
+<circle class="ornament" cx="150" cy="270" r="9"
+fill="url(#redBall)"/>
 </g>
 
 </svg>
 </div>
+
 </div>
 
-<div class="message" id="message"></div>
-
-<div class="wish" id="wish"></div>
-
-<div class="date-line" id="dateLine"></div>
-
-<button id="again">
-↻ Nhập ngày sinh khác
-</button>
-
-<div class="footer">
-May your Christmas sparkle with joy ✨
+<div class="gift-hint">
+✨ Chạm vào từng hộp quà để nhận lời chúc ✨
 </div>
 
 </section>
@@ -556,216 +561,291 @@ May your Christmas sparkle with joy ✨
 </div>
 
 
+<!-- POPUP LỜI CHÚC -->
+<div class="modal" id="wishModal">
+
+<div class="modal-content">
+
+<div class="modal-icon" id="modalIcon">🎁</div>
+
+<h2 id="modalTitle"></h2>
+
+<p id="modalWish"></p>
+
+<button class="close" id="closeModal">
+Đóng ❤️
+</button>
+
+</div>
+</div>
+
+
 <script>
 
-// MÀU ĐÈN
-const colors = [
-'#ff496c',
-'#ffe66d',
-'#65eaff',
-'#ff9df2',
-'#ffffff',
-'#8cff9b'
+// ========================
+// MẬT KHẨU 6 SỐ
+// ========================
+
+// ĐỔI 123456 THÀNH MẬT KHẨU BẠN MUỐN
+const SECRET_PASSWORD = "123456";
+
+
+// ========================
+// LỜI CHÚC RIÊNG
+// ========================
+
+// SỬA NỘI DUNG Ở ĐÂY
+const wishes = {
+
+    gift1: {
+        icon: "💝",
+        title: "Món quà thứ nhất ❤️",
+        message:
+`Giáng sinh vui vẻ nha em! 🎄
+
+Anh mong em luôn vui vẻ, bình an và gặp thật nhiều may mắn.
+
+Cảm ơn em vì đã xuất hiện trong cuộc sống của anh.
+Mong rằng chúng ta sẽ có thêm thật nhiều kỷ niệm đẹp bên nhau.
+
+Anh thương em nhiều! ❤️`
+    },
+
+    gift2: {
+        icon: "🎄",
+        title: "Món quà thứ hai 💖",
+        message:
+`Gửi cô gái đặc biệt của anh!
+
+Mùa Noel này anh không có món quà gì quá lớn,
+chỉ có một chút yêu thương muốn gửi đến em.
+
+Mong em luôn cười thật nhiều,
+mọi điều em mong muốn đều trở thành hiện thực.
+
+Chúc em một Giáng sinh thật ấm áp.
+Yêu em! ❤️✨`
+    }
+
+};
+
+
+// ========================
+// HIỆU ỨNG TUYẾT
+// ========================
+
+const snowChars = ['❄','❅','❆','✧','·'];
+
+function makeSnow(count=100){
+
+    for(let i=0;i<count;i++){
+
+        const snow=document.createElement('span');
+
+        snow.className='snow';
+
+        snow.textContent=
+            snowChars[Math.floor(Math.random()*snowChars.length)];
+
+        snow.style.left=Math.random()*100+'vw';
+
+        snow.style.fontSize=(8+Math.random()*18)+'px';
+
+        snow.style.opacity=.3+Math.random()*.7;
+
+        snow.style.animationDuration=(6+Math.random()*12)+'s';
+
+        snow.style.animationDelay=(-Math.random()*18)+'s';
+
+        snow.style.setProperty(
+            '--drift',
+            (-70+Math.random()*140)+'px'
+        );
+
+        document.body.appendChild(snow);
+    }
+}
+
+
+// ========================
+// TRANG TRÍ CÂY THÔNG
+// ========================
+
+const colors=[
+    '#ff1744',
+    '#ffeb3b',
+    '#00e5ff',
+    '#ff00e5',
+    '#ffffff',
+    '#00ff75',
+    '#ff9100',
+    '#9c6bff'
 ];
 
-// KÝ TỰ TUYẾT
-const snowChars = [
-'❄','❅','❆','✧','·'
-];
-
-// TẠO TUYẾT RƠI
-function makeSnow(count = 85){
-
-for(let i=0;i<count;i++){
-
-const snow = document.createElement('span');
-
-snow.className = 'snow';
-
-snow.textContent =
-snowChars[Math.floor(Math.random()*snowChars.length)];
-
-snow.style.left = Math.random()*100+'vw';
-
-snow.style.fontSize =
-(8+Math.random()*17)+'px';
-
-snow.style.opacity =
-.35+Math.random()*.65;
-
-snow.style.animationDuration =
-(6+Math.random()*12)+'s';
-
-snow.style.animationDelay =
-(-Math.random()*18)+'s';
-
-snow.style.setProperty(
-'--drift',
-(-65+Math.random()*130)+'px'
-);
-
-document.body.appendChild(snow);
-
-}
-}
-
-
-// TẠO ĐÈN VÀ HIỆU ỨNG
 function decorateTree(){
 
-const tree = document.querySelector('.tree');
+    const tree=document.querySelector('.tree');
 
-tree.querySelectorAll('.bulb').forEach(
-b=>b.remove()
-);
+    tree.querySelectorAll('.bulb').forEach(
+        x=>x.remove()
+    );
 
-const positions = [
-[110,75],
-[155,92],
-[85,115],
-[175,130],
-[55,150],
-[125,155],
-[190,175],
-[75,190],
-[145,200],
-[205,210],
-[100,225],
-[160,240]
-];
+    const positions=[
+        [145,65],[190,90],[105,100],
+        [220,125],[75,140],[150,145],
+        [195,165],[55,185],[125,195],
+        [240,205],[90,225],[175,230],
+        [45,255],[130,265],[210,270],
+        [165,300],[100,315]
+    ];
 
-positions.forEach(([x,y],i)=>{
+    positions.forEach(([x,y],i)=>{
 
-const bulb = document.createElement('i');
+        const bulb=document.createElement('i');
 
-bulb.className = 'bulb';
+        bulb.className='bulb';
 
-bulb.style.left = x+'px';
+        bulb.style.left=x+'px';
+        bulb.style.top=y+'px';
 
-bulb.style.top = y+'px';
+        bulb.style.setProperty(
+            '--c',
+            colors[i%colors.length]
+        );
 
-bulb.style.setProperty(
-'--c',
-colors[i%colors.length]
-);
+        bulb.style.animationDelay=
+            Math.random()*1.5+'s';
 
-bulb.style.animationDelay =
-Math.random()*1.5+'s';
+        tree.appendChild(bulb);
 
-tree.appendChild(bulb);
+    });
 
-});
+    const area=document.getElementById('treeArea');
 
-// SAO LẤP LÁNH
-const area = document.getElementById('treeArea');
+    area.querySelectorAll('.sparkle').forEach(
+        x=>x.remove()
+    );
 
-area.querySelectorAll('.sparkle').forEach(
-x=>x.remove()
-);
+    for(let i=0;i<30;i++){
 
-for(let i=0;i<22;i++){
+        const s=document.createElement('span');
 
-const s = document.createElement('span');
+        s.className='sparkle';
 
-s.className = 'sparkle';
+        s.textContent='✦';
 
-s.textContent = '✦';
+        s.style.left=(5+Math.random()*90)+'%';
 
-s.style.left =
-(5+Math.random()*90)+'%';
+        s.style.top=(5+Math.random()*80)+'%';
 
-s.style.top =
-(5+Math.random()*75)+'%';
+        s.style.animationDelay=Math.random()*2+'s';
 
-s.style.animationDelay =
-Math.random()*2+'s';
+        s.style.fontSize=(10+Math.random()*16)+'px';
 
-s.style.fontSize =
-(9+Math.random()*13)+'px';
+        area.appendChild(s);
 
-area.appendChild(s);
-
-}
+    }
 
 }
 
 
-// NHẤN NÚT TẠO CÂY THÔNG
-document.getElementById('create')
-.addEventListener('click',function(){
+// ========================
+// MỞ KHÓA CÂY THÔNG
+// ========================
 
-const value =
-document.getElementById('birthday').value;
+function unlock(){
 
-const error =
-document.getElementById('error');
+    const password=
+        document.getElementById('password').value;
 
-if(!value){
+    const error=
+        document.getElementById('error');
 
-error.textContent =
-'Bạn hãy chọn ngày sinh trước nhé!';
+    if(!/^\d{6}$/.test(password)){
 
-return;
+        error.textContent='Vui lòng nhập đủ 6 chữ số nhé!';
+
+        return;
+
+    }
+
+    if(password!==SECRET_PASSWORD){
+
+        error.textContent='Mật khẩu chưa đúng, thử lại nhé ❤️';
+
+        return;
+
+    }
+
+    document.getElementById('intro').style.display='none';
+
+    document.getElementById('scene').style.display='block';
+
+    decorateTree();
 
 }
 
-const date = new Date(value+'T00:00:00');
+document.getElementById('unlock')
+.addEventListener('click',unlock);
 
-if(
-Number.isNaN(date.getTime()) ||
-date > new Date()
-){
+document.getElementById('password')
+.addEventListener('keydown',function(e){
 
-error.textContent =
-'Ngày sinh chưa hợp lệ, bạn kiểm tra lại nhé.';
-
-return;
-
-}
-
-const formatted =
-new Intl.DateTimeFormat('vi-VN',{
-day:'2-digit',
-month:'2-digit',
-year:'numeric'
-}).format(date);
-
-
-// LỜI CHÚC
-document.getElementById('message').textContent =
-'🎄 Gửi đến bạn những lời chúc Giáng sinh ấm áp 🎄';
-
-document.getElementById('wish').textContent =
-'Chúc bạn luôn vui vẻ, bình an và gặp thật nhiều may mắn. '+
-'Mong mọi điều ước đẹp đẽ sẽ dần trở thành hiện thực, '+
-'mỗi ngày đều có người yêu thương bên cạnh và trái tim '+
-'luôn ngập tràn hạnh phúc. Chúc bạn có một mùa Noel '+
-'thật lung linh và đáng nhớ! ✨❤️';
-
-document.getElementById('dateLine').textContent =
-'Ngày sinh đặc biệt của bạn: '+formatted;
-
-
-// CHUYỂN MÀN HÌNH
-document.getElementById('intro').style.display='none';
-
-document.getElementById('scene').style.display='block';
-
-// TRANG TRÍ CÂY
-decorateTree();
+    if(e.key==='Enter') unlock();
 
 });
 
 
-// QUAY LẠI NHẬP NGÀY SINH
-document.getElementById('again')
+// CHỈ CHO NHẬP SỐ
+document.getElementById('password')
+.addEventListener('input',function(){
+
+    this.value=this.value.replace(/\D/g,'').slice(0,6);
+
+    document.getElementById('error').textContent='';
+
+});
+
+
+// ========================
+// MỞ HỘP QUÀ
+// ========================
+
+function openGift(type){
+
+    const wish=wishes[type];
+
+    document.getElementById('modalIcon').textContent=wish.icon;
+
+    document.getElementById('modalTitle').textContent=wish.title;
+
+    document.getElementById('modalWish').textContent=wish.message;
+
+    document.getElementById('wishModal').style.display='flex';
+
+}
+
+document.getElementById('gift1')
+.addEventListener('click',()=>openGift('gift1'));
+
+document.getElementById('gift2')
+.addEventListener('click',()=>openGift('gift2'));
+
+
+// ĐÓNG LỜI CHÚC
+document.getElementById('closeModal')
 .addEventListener('click',function(){
 
-document.getElementById('scene').style.display='none';
+    document.getElementById('wishModal').style.display='none';
 
-document.getElementById('intro').style.display='block';
+});
 
-document.getElementById('error').textContent='';
+document.getElementById('wishModal')
+.addEventListener('click',function(e){
+
+    if(e.target===this){
+        this.style.display='none';
+    }
 
 });
 
