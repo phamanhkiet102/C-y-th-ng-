@@ -7,7 +7,11 @@
 <title>Merry Christmas ❤️</title>
 
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
     overflow: hidden;
@@ -106,15 +110,16 @@ body {
     letter-spacing: 2px;
 }
 
-/* HỘP QUÀ NHỎ GỌN */
+/* HỘP QUÀ SIÊU NHỎ */
 .gifts {
     position: absolute;
-    bottom: 3%;
+    bottom: 4%;
+    left: 0;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 22px;
+    gap: 5px;
     pointer-events: auto;
 }
 
@@ -123,11 +128,15 @@ body {
     height: 45px;
     position: relative;
     cursor: pointer;
+    transform: scale(0.4);
+    transform-origin: center bottom;
     animation: giftFloat 2s ease-in-out infinite;
     filter: drop-shadow(0 0 8px #facc15);
 }
 
-.gift:nth-child(2) { animation-delay: .7s; }
+.gift:nth-child(2) {
+    animation-delay: .7s;
+}
 
 .gift-box {
     position: absolute;
@@ -191,8 +200,12 @@ body {
 }
 
 @keyframes giftFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
+    0%, 100% {
+        transform: scale(0.4) translateY(0);
+    }
+    50% {
+        transform: scale(0.4) translateY(-7px);
+    }
 }
 
 .hint {
@@ -304,13 +317,14 @@ import * as THREE from
 
 let scene, camera, renderer;
 let treeGroup, particleSystem, snowSystem, starGroup;
+let snowflakes = [];
 let particleData = [];
 let started = false;
 let clock = new THREE.Clock();
 
 const PASSWORD = "123456";
 
-// THAY LỜI CHÚC CỦA BẠN TẠI ĐÂY
+// LỜI CHÚC HỘP QUÀ 1
 const gift1 = `Giáng Sinh vui vẻ nhé ❤️
 
 Chúc em có một mùa Noel thật ấm áp,
@@ -319,6 +333,7 @@ luôn vui vẻ, bình an và gặp nhiều điều tốt đẹp.
 Mong rằng những ngày sắp tới
 sẽ có thật nhiều niềm vui dành cho em!`;
 
+// LỜI CHÚC HỘP QUÀ 2
 const gift2 = `Món quà nhỏ dành riêng cho em 🎄
 
 Cảm ơn em vì đã xuất hiện
@@ -373,6 +388,7 @@ function init3D() {
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
+
     document.getElementById("scene").appendChild(renderer.domElement);
 
     scene.add(new THREE.AmbientLight(0xffffff, 1.5));
@@ -387,9 +403,10 @@ function init3D() {
     createParticleTree();
     createStar();
     createSnow();
+    createSnowflakes();
     createBackgroundStars();
-    setupMouse();
 
+    setupMouse();
     window.addEventListener("resize", onResize);
 }
 
@@ -402,18 +419,12 @@ function createParticleTree() {
     const sizes = new Float32Array(count);
 
     const palette = [
-        "#16a34a",
-        "#22c55e",
-        "#4ade80",
-        "#86efac",
-        "#facc15",
-        "#f472b6",
-        "#60a5fa",
-        "#ffffff"
+        "#16a34a", "#22c55e", "#4ade80",
+        "#86efac", "#facc15", "#f472b6",
+        "#60a5fa", "#ffffff"
     ].map(c => new THREE.Color(c));
 
     for (let i = 0; i < count; i++) {
-        // Hạt được phân bố đều trên toàn bộ tán cây
         const heightRatio = Math.random();
         const y = heightRatio * 10.5;
 
@@ -443,7 +454,6 @@ function createParticleTree() {
             rise: Math.random()
         });
 
-        // Bắt đầu ở chân cây, sau đó bay lên vị trí của mình
         const start = Math.random() * 0.25;
 
         positions[i * 3] = x * start;
@@ -472,6 +482,7 @@ function createParticleTree() {
         transparent: true,
         depthWrite: false,
         vertexColors: true,
+
         uniforms: {
             uTime: { value: 0 },
             uPixelRatio: {
@@ -527,6 +538,7 @@ function createStar() {
     for (let i = 0; i < 10; i++) {
         const angle = Math.PI / 2 + i * Math.PI / 5;
         const radius = i % 2 === 0 ? 0.75 : 0.32;
+
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius;
 
@@ -563,9 +575,9 @@ function createStar() {
     treeGroup.add(starGroup);
 }
 
-/* TUYẾT RƠI */
+/* TUYẾT HẠT NHỎ */
 function createSnow() {
-    const count = 1500;
+    const count = 1300;
     const positions = new Float32Array(count * 3);
     const speeds = [];
 
@@ -573,10 +585,12 @@ function createSnow() {
         positions[i * 3] = (Math.random() - 0.5) * 22;
         positions[i * 3 + 1] = Math.random() * 18 - 5;
         positions[i * 3 + 2] = (Math.random() - 0.5) * 15;
+
         speeds.push(0.5 + Math.random() * 1.6);
     }
 
     const geometry = new THREE.BufferGeometry();
+
     geometry.setAttribute(
         "position",
         new THREE.BufferAttribute(positions, 3)
@@ -592,7 +606,106 @@ function createSnow() {
 
     snowSystem = new THREE.Points(geometry, material);
     snowSystem.userData.speeds = speeds;
+
     scene.add(snowSystem);
+}
+
+/* TẠO TEXTURE BÔNG TUYẾT 6 CÁNH */
+function createSnowflakeTexture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 128;
+    canvas.height = 128;
+
+    const ctx = canvas.getContext("2d");
+    const cx = 64;
+    const cy = 64;
+
+    ctx.clearRect(0, 0, 128, 128);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.shadowColor = "#bdeaff";
+    ctx.shadowBlur = 12;
+
+    // Sáu nhánh chính
+    for (let i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(i * Math.PI / 3);
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -48);
+        ctx.stroke();
+
+        // Nhánh nhỏ hai bên
+        ctx.lineWidth = 3;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -25);
+        ctx.lineTo(-11, -36);
+        ctx.moveTo(0, -25);
+        ctx.lineTo(11, -36);
+
+        ctx.moveTo(0, -39);
+        ctx.lineTo(-7, -46);
+        ctx.moveTo(0, -39);
+        ctx.lineTo(7, -46);
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    // Tâm bông tuyết
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    return texture;
+}
+
+/* BÔNG TUYẾT BAY LƯỢN */
+function createSnowflakes() {
+    const texture = createSnowflakeTexture();
+
+    const count = 110;
+
+    for (let i = 0; i < count; i++) {
+        const material = new THREE.SpriteMaterial({
+            map: texture,
+            transparent: true,
+            opacity: 0.55 + Math.random() * 0.4,
+            depthWrite: false,
+            color: i % 5 === 0 ? 0xc9efff : 0xffffff
+        });
+
+        const flake = new THREE.Sprite(material);
+
+        const size = 0.13 + Math.random() * 0.25;
+
+        flake.scale.set(size, size, 1);
+
+        flake.position.set(
+            (Math.random() - 0.5) * 22,
+            Math.random() * 18 - 5,
+            (Math.random() - 0.5) * 12
+        );
+
+        flake.userData = {
+            speed: 0.45 + Math.random() * 1.0,
+            sway: 0.4 + Math.random() * 0.9,
+            phase: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 1.5,
+            startX: flake.position.x
+        };
+
+        snowflakes.push(flake);
+        scene.add(flake);
+    }
 }
 
 /* SAO NỀN */
@@ -608,6 +721,7 @@ function createBackgroundStars() {
     }
 
     const geometry = new THREE.BufferGeometry();
+
     geometry.setAttribute(
         "position",
         new THREE.Float32BufferAttribute(positions, 3)
@@ -623,53 +737,36 @@ function createBackgroundStars() {
     scene.add(new THREE.Points(geometry, material));
 }
 
-/* HẠT BAY LÊN VÀ XOẮN QUANH CÂY */
-function updateParticles(time, delta) {
-    const positions = particleSystem.geometry.attributes.position.array;
+/* CẬP NHẬT BÔNG TUYẾT */
+function updateSnowflakes(delta, time) {
+    snowflakes.forEach(flake => {
+        const data = flake.userData;
 
-    for (let i = 0; i < particleData.length; i++) {
-        const p = particleData[i];
+        flake.position.y -= data.speed * delta;
 
-        // Tiến trình bay lên ban đầu
-        p.rise = Math.min(1, p.rise + delta * p.speed * 0.45);
+        flake.position.x =
+            data.startX +
+            Math.sin(time * data.sway + data.phase) * 0.65;
 
-        const riseEase = p.rise * p.rise * (3 - 2 * p.rise);
+        flake.material.rotation += data.spin * delta;
 
-        // Khi đã tạo thành cây, hạt tiếp tục xoay nhẹ quanh vị trí
-        const swirl = time * 0.12 + p.phase * 0.08;
-        const angle = p.angle + swirl;
-
-        const radius = p.radius * (0.96 + 0.04 * Math.sin(time * 2 + p.phase));
-
-        const targetX = Math.cos(angle) * radius;
-        const targetZ = Math.sin(angle) * radius;
-
-        const currentX = targetX * riseEase;
-        const currentY = -5.25 + (p.y + 5.25) * riseEase;
-        const currentZ = targetZ * riseEase;
-
-        // Chuyển động hạt nhỏ để cây luôn lung linh
-        positions[i * 3] =
-            currentX + Math.sin(time * 2 + p.phase) * 0.035;
-
-        positions[i * 3 + 1] =
-            currentY + Math.sin(time * 2.5 + p.phase) * 0.035;
-
-        positions[i * 3 + 2] =
-            currentZ + Math.cos(time * 2 + p.phase) * 0.035;
-    }
-
-    particleSystem.geometry.attributes.position.needsUpdate = true;
-    particleSystem.material.uniforms.uTime.value = time;
+        if (flake.position.y < -6) {
+            flake.position.y = 12;
+            data.startX = (Math.random() - 0.5) * 22;
+        }
+    });
 }
 
+/* CẬP NHẬT TUYẾT HẠT */
 function updateSnow(delta) {
     const positions = snowSystem.geometry.attributes.position.array;
     const speeds = snowSystem.userData.speeds;
 
     for (let i = 0; i < speeds.length; i++) {
         positions[i * 3 + 1] -= speeds[i] * delta;
-        positions[i * 3] += Math.sin(clock.elapsedTime + i) * delta * 0.12;
+
+        positions[i * 3] +=
+            Math.sin(clock.elapsedTime + i) * delta * 0.12;
 
         if (positions[i * 3 + 1] < -6) {
             positions[i * 3 + 1] = 12;
@@ -679,7 +776,39 @@ function updateSnow(delta) {
     snowSystem.geometry.attributes.position.needsUpdate = true;
 }
 
-/* XOAY CÂY BẰNG CHUỘT HOẶC CẢM ỨNG */
+/* HẠT SÁNG BAY LÊN */
+function updateParticles(time, delta) {
+    const positions = particleSystem.geometry.attributes.position.array;
+
+    for (let i = 0; i < particleData.length; i++) {
+        const p = particleData[i];
+
+        p.rise = Math.min(1, p.rise + delta * p.speed * 0.45);
+
+        const eased = p.rise * p.rise * (3 - 2 * p.rise);
+
+        const angle = p.angle + time * 0.12 + p.phase * 0.08;
+        const radius = p.radius *
+            (0.96 + 0.04 * Math.sin(time * 2 + p.phase));
+
+        positions[i * 3] =
+            Math.cos(angle) * radius * eased +
+            Math.sin(time * 2 + p.phase) * 0.035;
+
+        positions[i * 3 + 1] =
+            -5.25 + (p.y + 5.25) * eased +
+            Math.sin(time * 2.5 + p.phase) * 0.035;
+
+        positions[i * 3 + 2] =
+            Math.sin(angle) * radius * eased +
+            Math.cos(time * 2 + p.phase) * 0.035;
+    }
+
+    particleSystem.geometry.attributes.position.needsUpdate = true;
+    particleSystem.material.uniforms.uTime.value = time;
+}
+
+/* XOAY CÂY BẰNG CHUỘT */
 let dragging = false;
 let previousX = 0;
 let previousY = 0;
@@ -712,6 +841,7 @@ function setupMouse() {
     canvas.addEventListener("pointercancel", () => dragging = false);
 }
 
+/* VÒNG LẶP ANIMATION */
 function animate() {
     requestAnimationFrame(animate);
 
@@ -720,6 +850,7 @@ function animate() {
 
     updateParticles(time, delta);
     updateSnow(delta);
+    updateSnowflakes(delta, time);
 
     if (!dragging) {
         rotationY += delta * 0.16;
@@ -729,7 +860,10 @@ function animate() {
     treeGroup.rotation.x = rotationX;
 
     starGroup.rotation.y = Math.sin(time * 0.8) * 0.2;
-    starGroup.scale.setScalar(1 + Math.sin(time * 3) * 0.07);
+
+    starGroup.scale.setScalar(
+        1 + Math.sin(time * 3) * 0.07
+    );
 
     renderer.render(scene, camera);
 }
@@ -744,9 +878,12 @@ function onResize() {
     renderer.setSize(window.innerWidth, window.innerHeight);
 }
 
+/* HỘP QUÀ */
 window.openGift = function(number) {
     document.getElementById("messageTitle").textContent =
-        number === 1 ? "🎁 Món quà thứ nhất ❤️" : "🎁 Món quà thứ hai ❤️";
+        number === 1
+        ? "🎁 Món quà thứ nhất ❤️"
+        : "🎁 Món quà thứ hai ❤️";
 
     document.getElementById("messageText").textContent =
         number === 1 ? gift1 : gift2;
