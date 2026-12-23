@@ -394,6 +394,9 @@ function init3D(){
 
     createParticleTree();
     createStar();
+ // Thu nhỏ cây và dịch xuống dưới
+    treeGroup.scale.setScalar(0.75);
+    treeGroup.position.y = -0.7;
     createSnow();
     createSnowflakes();
     createBackgroundStars();
